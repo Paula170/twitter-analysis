@@ -11,23 +11,20 @@ from sklearn.metrics import recall_score
 from sklearn.metrics import f1_score
 import matplotlib.pyplot as plt
 import seaborn as sns
-import numpy as np
+
 
 
 
 df = pd.read_excel(f'hola.xlsx')
 
 
-df_new = df[['Tweets']].copy()
+df_new = df[['Tweets', 'label']].copy()
 
 print(len(df_new))
 df_new.dropna()
 df_new.drop_duplicates()
 df_new = df_new[df_new['Tweets'].str.contains("movil", "verded") == True]
 print(len(df_new))
-
-
-df_new['label'] = np.random.randint(2, size=len(df_new))
 
 
 df_new.to_excel(f'Adios.xlsx', index=False)
